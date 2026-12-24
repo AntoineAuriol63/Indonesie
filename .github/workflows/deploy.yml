@@ -1,10 +1,10 @@
 name: Déployer le site
 
 # Publie le site à chaque modification du code, et deux fois par semaine même sans modification.
-# Le passage régulier sert à trois choses :
-#   - lire la base Supabase, ce qui évite que le projet gratuit soit mis en pause après une semaine sans activité ;
+# Le passage régulier sert à deux choses :
 #   - recopier les contenus de la base dans le dépôt (src/data/snapshot.json), comme sauvegarde avec historique ;
 #   - republier le site avec cette copie de secours à jour.
+# Garder le projet Supabase actif est le rôle d'une autre tâche, quotidienne : .github/workflows/base.yml.
 on:
   push:
     branches: [main, claude/intelligent-hypatia-acu4wn]

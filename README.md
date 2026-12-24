@@ -52,7 +52,7 @@ https://antoineauriol63.github.io/Indonesie/admin/ (code dans `admin/` et `src/a
 
 ## Sauvegarde automatique
 
-Le lundi et le jeudi, `.github/workflows/deploy.yml` lit la base (`scripts/snapshot.mjs`), recopie les contenus dans `src/data/snapshot.json`, enregistre cette copie dans le dépôt si elle a changé, et republie le site. Ce passage régulier évite aussi que le projet Supabase gratuit soit mis en pause après une semaine sans activité.
+Le lundi et le jeudi, `.github/workflows/deploy.yml` lit la base (`scripts/snapshot.mjs`), recopie les contenus dans `src/data/snapshot.json`, enregistre cette copie dans le dépôt si elle a changé, et republie le site. Chaque jour, `.github/workflows/base.yml` écrit et lit dans la base (`scripts/heartbeat.mjs`) : Supabase met en pause un projet gratuit qui n'a pas assez d'activité sur une semaine. Si la base ne répond pas, ce passage échoue et GitHub prévient par e-mail. Il faut alors ouvrir le tableau de bord Supabase et cliquer sur « Restore project » ; en attendant, le site affiche sa copie de secours.
 
 ## Favoris
 

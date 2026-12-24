@@ -1,0 +1,31 @@
+name: Garder la base active
+
+# Tous les jours : une écriture et quelques lectures dans la base Supabase, pour que le projet gratuit ne soit pas
+# mis en pause faute d'activité. Si la base ne répond pas, ce passage échoue et GitHub prévient par e-mail.
+on:
+  schedule:
+    - cron: '47 5 * * *' # chaque jour, vers 5 h 47 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  battement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # GitHub désactive les tâches planifiées d'un dépôt resté 60 jours sans activité : on la réactive à chaque passage.
+      - name: Garde la tâche planifiée active
+        if: github.event_name == 'schedule'
+        run: gh workflow enable base.yml || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Écriture et lecture dans la base
+        run: node scripts/heartbeat.mjs
